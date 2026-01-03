@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bible App</title>
+</head>
+<body>
+    <h1>Simple Bible App</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Enter verse (e.g., John 3:16):</label>
+        <input type="text" name="reference" value="{{ reference }}" required>
+        <button type="submit">Get Verse</button>
+    </form>
+
+    {% if verse_text %}
+        <h2>Verse:</h2>
+        <p>{{ verse_text }}</p>
+    {% endif %}
+</body>
+</html>
